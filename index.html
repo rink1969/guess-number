@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐾 猜数字大冒险</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🐾 猜数字大冒险</h1>
+    <div class="header-actions">
+      <button id="muteBtn" title="语音开关">🔊</button>
+      <button id="settingsBtn" title="设置">⚙️ 设置</button>
+      <button id="newGameBtn" title="重新开始">🔄 新游戏</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 舞台：谜底 / 回合 / 范围 -->
+    <section class="stage card">
+      <div class="secret-card">
+        <div class="label">谜底数字（1 - 100）</div>
+        <div id="secretDisplay" class="secret">???</div>
+      </div>
+      <div id="turnBadge" class="turn-badge you">🎮 点击「开始游戏」</div>
+      <div id="rangeHint" class="range-hint">当前范围：1 - 100</div>
+    </section>
+
+    <!-- 宠物 -->
+    <section class="pet-area">
+      <div id="petAvatar" class="pet-avatar idle">🐱</div>
+      <div id="petBubble" class="bubble"><span id="bubbleText"></span></div>
+    </section>
+
+    <!-- 玩家输入 -->
+    <section class="player-input card">
+      <input id="guessInput" type="number" min="1" max="100" placeholder="输入你的猜测 (1-100)" disabled />
+      <button id="guessBtn" disabled>猜！</button>
+    </section>
+
+    <!-- 已猜数字 chips -->
+    <div id="chips" class="chips"></div>
+
+    <!-- 日志 -->
+    <section id="log" class="log card"></section>
+  </main>
+
+  <!-- 开始 / 结束 遮罩 -->
+  <div id="overlay" class="overlay">
+    <div class="overlay-box card">
+      <div id="overlayContent"></div>
+      <button id="overlayBtn" class="primary-btn">🎮 开始游戏</button>
+    </div>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-box card">
+      <h2>⚙️ 宠物大脑设置（大模型）</h2>
+      <p class="hint">填写 OpenAI 兼容接口的 Base URL / 模型 ID / API Key。留空则使用本地“二分法”兜底大脑，游戏仍可玩。</p>
+
+      <label>Base URL
+        <input id="setBaseUrl" type="text" placeholder="https://api.deepseek.com/v1" />
+      </label>
+      <label>模型 ID (model)
+        <input id="setModelId" type="text" placeholder="deepseek-chat" />
+      </label>
+      <label>API Key (sk)
+        <input id="setApiKey" type="password" placeholder="sk-..." />
+      </label>
+
+      <div class="row">
+        <label>Temperature: <span id="tempVal">0.8</span>
+          <input id="setTemp" type="range" min="0" max="1" step="0.1" value="0.8" />
+        </label>
+      </div>
+
+      <label class="check"><input id="setChat" type="checkbox" checked /> 宠物闲聊（根据情形用大模型活跃气氛，会额外消耗调用）</label>
+
+      <hr class="sep" />
+      <p class="hint">🔊 语音（浏览器内置 speechSynthesis）</p>
+      <div class="row"><label>语速: <span id="rateVal">1.0</span><input id="setRate" type="range" min="0.5" max="2" step="0.1" value="1"></label></div>
+      <div class="row"><label>音调: <span id="pitchVal">1.2</span><input id="setPitch" type="range" min="0.5" max="2" step="0.1" value="1.2"></label></div>
+      <div class="row"><label>音量: <span id="volVal">1.0</span><input id="setVol" type="range" min="0" max="1" step="0.1" value="1"></label></div>
+
+      <button id="testBtn" class="ghost-btn">🔌 测试连接</button>
+      <div id="testStatus" class="test-status"></div>
+
+      <div class="modal-actions">
+        <button id="cancelSettings" class="ghost-btn">取消</button>
+        <button id="saveSettings" class="primary-btn">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
